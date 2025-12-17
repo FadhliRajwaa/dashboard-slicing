@@ -22,18 +22,18 @@ onMounted(() => {
   if (!authStore.isAuthenticated) {
     showLoginModal.value = true
   } else {
-    usersStore.fetchUsers()
+    loadUsers()
   }
 })
 
 function onLoginSuccess() {
   showLoginModal.value = false
-  usersStore.fetchUsers()
+  loadUsers()
 }
 
 function onRegisterSuccess() {
   showRegisterModal.value = false
-  usersStore.fetchUsers()
+  loadUsers()
   // Optionally show a success message
 }
 
@@ -63,7 +63,24 @@ function handleEditUser(user: User) {
 }
 
 function handleUserUpdated() {
-  usersStore.fetchUsers()
+  loadUsers()
+}
+
+// Pagination
+const currentPage = ref(1)
+const pageSize = ref(10) // 20 default in store, making it 10 for UI consistency
+
+function loadUsers() {
+  const offset = (currentPage.value - 1) * pageSize.value
+  usersStore.fetchUsers(offset, pageSize.value)
+}
+
+function handlePageChange(newPage: number) {
+  if (newPage < 1) return
+  // Prevent going to next page if we surely know there are no more items (users < limit) 
+  // though basic protection is in UserTable Next button disable logic.
+  currentPage.value = newPage
+  loadUsers()
 }
 </script>
 
@@ -132,8 +149,11 @@ function handleUserUpdated() {
                     <UserTable 
                         :users="usersStore.users" 
                         :loading="usersStore.loading"
+                        :current-page="currentPage"
+                        :page-size="pageSize"
                         @view="handleViewUser"
                         @edit="handleEditUser"
+                        @page-change="handlePageChange"
                     />
                  </div>
             </div>
