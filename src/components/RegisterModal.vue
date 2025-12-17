@@ -203,7 +203,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div v-if="isOpen" class="fixed inset-0 z-50 flex bg-white font-sans h-screen overflow-hidden">
+  <div v-if="isOpen" class="fixed inset-0 z-50 flex bg-white font-sans h-[100dvh] overflow-hidden">
     <!-- Left Side - Blue Background with Graphic -->
     <div class="hidden lg:flex w-1/3 bg-brand-blue relative flex-col items-center justify-center p-8">
         <!-- Decorative Elements -->
@@ -236,7 +236,7 @@ onUnmounted(() => {
         </div>
 
         <!-- Form Container -->
-        <div class="flex-1 flex flex-col w-full px-4 sm:px-12 md:px-20 lg:px-24 pb-safe">
+        <div class="flex-1 flex flex-col w-full px-4 sm:px-12 md:px-20 lg:px-24 pb-32">
             <div class="w-full max-w-2xl mx-auto py-6">
 
         <form @submit.prevent="handleSubmit" class="space-y-4">
